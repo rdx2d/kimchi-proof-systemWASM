@@ -1,0 +1,56 @@
+[package]
+name = "kimchi-nostd"
+version = "0.1.0"
+description = "A no_std compatible kimchi verifier for WASM and embedded environments"
+repository = "https://github.com/o1-labs/proof-systems"
+homepage = "https://o1-labs.github.io/proof-systems/"
+documentation = "https://o1-labs.github.io/proof-systems/rustdoc/"
+readme = "README.md"
+edition = "2021"
+license = "Apache-2.0"
+
+[lib]
+name = "kimchi_nostd"
+path = "src/lib.rs"
+
+[features]
+default = ["std"]
+std = [
+    "ark-ff/std",
+    "ark-ec/std",
+    "ark-poly/std",
+    "ark-serialize/std",
+    "ark-std/std",
+    "serde/std",
+    "sha2/std"
+]
+wasm = ["wasm-bindgen", "js-sys", "console_error_panic_hook", "hex"]
+bn254 = []
+parallel = ["ark-ff/parallel", "ark-ec/parallel", "ark-poly/parallel"]
+
+[dependencies]
+hex = { version = "0.4", default-features = false, features = ["alloc"], optional = true }
+# Core arkworks dependencies (no_std compatible)
+ark-ec = { version = "0.4", default-features = false }
+ark-ff = { version = "0.4", default-features = false }
+ark-poly = { version = "0.4", default-features = false }
+ark-serialize = { version = "0.4", default-features = false }
+ark-std = { version = "0.4", default-features = false }
+
+# Serialization (no_std compatible)
+serde = { version = "1.0", default-features = false, features = ["derive", "alloc"] }
+
+# Hash functions (no_std compatible)
+sha2 = { version = "0.10", default-features = false }
+
+# WASM specific dependencies
+wasm-bindgen = { version = "0.2", optional = true }
+js-sys = { version = "0.3", optional = true }
+console_error_panic_hook = { version = "0.1", optional = true }
+
+[dev-dependencies]
+ark-test-curves = { version = "0.4", default-features = false, features = ["bls12_381_curve"] }
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]

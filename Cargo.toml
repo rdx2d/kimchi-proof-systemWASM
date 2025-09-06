@@ -1,0 +1,30 @@
+﻿[workspace]
+members = [
+    "kimchi-nostd",
+    "pallet-kimchi-verifier",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+authors = ["Your Name <your.email@example.com>"]
+edition = "2021"
+license = "Apache-2.0"
+repository = "https://github.com/yourusername/kimchi-verifier-system"
+homepage = "https://github.com/yourusername/kimchi-verifier-system"
+
+[workspace.dependencies]
+# Shared dependencies
+parity-scale-codec = { version = "3.6.1", default-features = false, features = ["derive"] }
+scale-info = { version = "2.10.0", default-features = false, features = ["derive"] }
+serde = { version = "1.0", default-features = false, features = ["derive", "alloc"] }
+
+# Arkworks ecosystem
+ark-ec = { version = "0.4", default-features = false }
+ark-ff = { version = "0.4", default-features = false }
+ark-poly = { version = "0.4", default-features = false }
+ark-serialize = { version = "0.4", default-features = false }
+ark-std = { version = "0.4", default-features = false }
+
+# Local crates
+kimchi-nostd = { path = "kimchi-nostd", default-features = false }
